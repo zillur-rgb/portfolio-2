@@ -185,3 +185,135 @@
     margin-bottom: 12px;
   }
 }
+
+/* ---------- /projects grid: featured first card, then 3 in a row ---------- */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.proj-cell {
+  display: flex;
+}
+
+.proj-cell > .reveal {
+  display: flex;
+  width: 100%;
+}
+
+.proj-cell.feat {
+  grid-column: 1 / -1;
+}
+
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.proj-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 22px;
+  flex: 1;
+}
+
+.proj-title {
+  margin: 0;
+  font-family: 'Newsreader', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.proj-sum {
+  margin: 0;
+  font-size: 15px;
+  color: var(--body);
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.proj-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Featured card: image on the left, text on the right */
+.proj-card.feat {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.proj-card.feat .shot {
+  flex: 1.35;
+  min-width: 0;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+
+.proj-card.feat .shot img {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 320px;
+}
+
+.proj-card.feat .proj-body {
+  flex: 1;
+  justify-content: center;
+  padding: 32px 36px;
+  gap: 14px;
+}
+
+.proj-card.feat .proj-title {
+  font-size: 32px;
+}
+
+.proj-card.feat .proj-sum {
+  font-size: 17px;
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.proj-card.feat .proj-cta {
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .proj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .proj-grid {
+    grid-template-columns: 1fr;
+  }
+  .proj-card.feat {
+    flex-direction: column;
+  }
+  .proj-card.feat .shot {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .proj-card.feat .shot img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+  .proj-card.feat .proj-body {
+    padding: 22px 24px 24px;
+  }
+  .proj-card.feat .proj-title {
+    font-size: 26px;
+  }
+}
