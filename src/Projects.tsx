@@ -342,13 +342,15 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
         >
           {t.summary}
         </p>
-        <div style={styles.chips}>
-          {project.stack.map((s) => (
-            <span key={s} className="chip">
-              {s}
-            </span>
-          ))}
-        </div>
+        {project.stack.length > 0 && (
+          <div style={styles.chips}>
+            {project.stack.map((s) => (
+              <span key={s} className="chip">
+                {s}
+              </span>
+            ))}
+          </div>
+        )}
         <span
           style={{
             marginTop: 4,
@@ -485,6 +487,8 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
       ? [project.cover]
       : [];
   const [mainImage, ...moreImages] = images;
+  // Short teaser under the title, only if the cover differs from the full screenshot
+  const teaser = project.cover && project.cover !== mainImage ? project.cover : undefined;
   const host = hostOf(project.liveUrl);
 
   return (
@@ -547,14 +551,11 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           )}
         </header>
 
-        <Reveal>
-          <Shot
-            src={mainImage}
-            alt={t.title}
-            url={host}
-            placeholder={project.sample ? ui.noScreenshot : undefined}
-          />
-        </Reveal>
+        {teaser && (
+          <Reveal>
+            <Shot src={teaser} alt={t.title} url={host} crop />
+          </Reveal>
+        )}
 
         <section style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <h2 style={styles.h2}>{ui.about}</h2>
@@ -605,23 +606,42 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
           <dd>{t.role}</dd>
           <dt>{ui.year}</dt>
           <dd>{project.year}</dd>
-          <dt>{ui.stack}</dt>
-          <dd>
-            <div style={styles.chips}>
-              {project.stack.map((s) => (
-                <span key={s} className="chip">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </dd>
+          {project.stack.length > 0 && (
+            <>
+              <dt>{ui.stack}</dt>
+              <dd>
+                <div style={styles.chips}>
+                  {project.stack.map((s) => (
+                    <span key={s} className="chip">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </dd>
+            </>
+          )}
         </dl>
 
-        {moreImages.map((src, i) => (
-          <Reveal key={src}>
-            <Shot src={src} alt={`${t.title} ${i + 2}`} url={host} />
-          </Reveal>
-        ))}
+        {(images.length > 0 || project.sample) && (
+          <section
+            style={{ display: 'flex', flexDirection: 'column', gap: 24 }}
+          >
+            <h2 style={styles.h2}>{ui.fullSite}</h2>
+            <Reveal>
+              <Shot
+                src={mainImage}
+                alt={t.title}
+                url={host}
+                placeholder={project.sample ? ui.noScreenshot : undefined}
+              />
+            </Reveal>
+            {moreImages.map((src, i) => (
+              <Reveal key={src}>
+                <Shot src={src} alt={`${t.title} ${i + 2}`} url={host} />
+              </Reveal>
+            ))}
+          </section>
+        )}
 
         {next && (
           <Link to={`/projects/${next.slug}`} className="proj-next">
