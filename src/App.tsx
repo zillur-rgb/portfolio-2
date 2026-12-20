@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { content, type Lang } from './data';
 import Agent from './Agent';
+import { Link } from './router';
+import { projectsUi } from './projects';
 
 const styles = {
   page: {
@@ -295,6 +297,13 @@ export default function App() {
             >
               {t.downloadCv}
             </a>
+            <Link
+              className="btn-outline"
+              to="/projects"
+              style={styles.btnOutline}
+            >
+              {projectsUi[lang].pageTitle} →
+            </Link>
             <a
               className="btn-outline"
               href="https://github.com/zillur-rgb"
