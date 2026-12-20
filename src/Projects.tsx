@@ -290,14 +290,22 @@ function hostOf(url?: string): string | undefined {
 
 /* ---------- list page: /projects ---------- */
 
-function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
+function ProjectCard({
+  project,
+  lang,
+  featured,
+}: {
+  project: Project;
+  lang: Lang;
+  featured?: boolean;
+}) {
   const t = project[lang];
   const ui = projectsUi[lang];
 
   return (
     <Link
       to={`/projects/${project.slug}`}
-      className="proj-card"
+      className={featured ? 'proj-card feat' : 'proj-card'}
       aria-label={`${ui.viewProject}: ${t.title}`}
     >
       <Shot
@@ -307,41 +315,15 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
         crop
         placeholder={project.sample ? ui.noScreenshot : undefined}
       />
-      <div
-        style={{
-          padding: '22px 24px 24px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 12,
-        }}
-      >
+      <div className="proj-body">
         <p style={styles.meta}>
           <span>{t.category}</span>
           <span aria-hidden="true">·</span>
           <span>{project.year}</span>
           {project.sample && <span className="badge-sample">{ui.sample}</span>}
         </p>
-        <h2
-          style={{
-            margin: 0,
-            fontFamily: "'Newsreader', serif",
-            fontSize: 28,
-            fontWeight: 500,
-            lineHeight: 1.2,
-          }}
-        >
-          {t.title}
-        </h2>
-        <p
-          style={{
-            margin: 0,
-            fontSize: 16,
-            color: 'var(--body)',
-            textWrap: 'pretty',
-          }}
-        >
-          {t.summary}
-        </p>
+        <h2 className="proj-title">{t.title}</h2>
+        <p className="proj-sum">{t.summary}</p>
         {project.stack.length > 0 && (
           <div style={styles.chips}>
             {project.stack.map((s) => (
@@ -351,14 +333,7 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
             ))}
           </div>
         )}
-        <span
-          style={{
-            marginTop: 4,
-            fontSize: 15,
-            fontWeight: 600,
-            color: 'var(--accent)',
-          }}
-        >
+        <span className="proj-cta">
           {ui.viewProject} <span className="arrow">→</span>
         </span>
       </div>
@@ -374,7 +349,7 @@ export function ProjectsPage() {
 
   return (
     <div style={styles.page}>
-      <main style={styles.main}>
+      <main style={{ ...styles.main, maxWidth: 1180 }}>
         <div style={styles.topBar}>
           <Link to="/" className="proj-back">
             ← {ui.home}
@@ -390,17 +365,16 @@ export function ProjectsPage() {
           <p style={styles.lead}>{ui.intro}</p>
         </header>
 
-        <section
-          style={{ display: 'flex', flexDirection: 'column', gap: 28 }}
-          aria-label={ui.pageTitle}
-        >
+        <section className="proj-grid" aria-label={ui.pageTitle}>
           {projects.length === 0 && (
             <p style={{ color: 'var(--muted)' }}>{ui.empty}</p>
           )}
-          {projects.map((p) => (
-            <Reveal key={p.slug}>
-              <ProjectCard project={p} lang={lang} />
-            </Reveal>
+          {projects.map((p, i) => (
+            <div key={p.slug} className={i === 0 ? 'proj-cell feat' : 'proj-cell'}>
+              <Reveal>
+                <ProjectCard project={p} lang={lang} featured={i === 0} />
+              </Reveal>
+            </div>
           ))}
         </section>
 
