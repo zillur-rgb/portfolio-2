@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { content, type Lang } from './data';
+import { content, type Job, type Lang } from './data';
 import Agent from './Agent';
 import { Link } from './router';
 import { projectsUi } from './projects';
@@ -133,6 +133,91 @@ function LangSwitch({
   );
 }
 
+function JobArticle({ job }: { job: Job }) {
+  return (
+    <article className="row-grid" style={styles.rowGrid}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+          paddingTop: 3,
+        }}
+      >
+        <span
+          style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink)' }}
+        >
+          {job.dates}
+        </span>
+        <span style={{ fontSize: 13, color: 'var(--faint)' }}>
+          {job.location}
+        </span>
+      </div>
+      <div
+        style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+      >
+        <div
+          style={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+        >
+          <h3
+            style={{
+              margin: 0,
+              fontFamily: "'Newsreader', serif",
+              fontSize: 24,
+              fontWeight: 500,
+              lineHeight: 1.25,
+            }}
+          >
+            {job.role}
+          </h3>
+          {job.href ? (
+            <a
+              href={job.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ fontSize: 15, color: 'var(--muted)' }}
+            >
+              {job.company}
+            </a>
+          ) : (
+            <span style={{ fontSize: 15, color: 'var(--muted)' }}>
+              {job.company}
+            </span>
+          )}
+        </div>
+        <ul
+          style={{
+            margin: 0,
+            padding: '0 0 0 18px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 7,
+            fontSize: 15.5,
+            color: 'var(--body)',
+          }}
+        >
+          {job.bullets.map((b) => (
+            <li key={b} style={{ textWrap: 'pretty' }}>
+              {b}
+            </li>
+          ))}
+        </ul>
+        <p
+          style={{
+            margin: '2px 0 0 0',
+            fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
+            fontSize: 12.5,
+            lineHeight: 1.7,
+            color: 'var(--faint)',
+          }}
+        >
+          {job.stack}
+        </p>
+      </div>
+    </article>
+  );
+}
+
 export default function App() {
   const [photoOk, setPhotoOk] = useState(true);
   const [lang, setLang] = useState<Lang>(() => {
@@ -161,8 +246,11 @@ export default function App() {
 
   const t = content[lang];
   const cvFile =
-    lang === 'de' ? '/Zillur_Rahman_Lebenslauf.pdf' : '/Zillur_Rahman_CV_EN.pdf';
+    lang === 'de'
+      ? '/Zillur_Rahman_Lebenslauf_IT.pdf'
+      : '/Zillur_Rahman_CV_IT_EN.pdf';
   const experience = useReveal();
+  const systemsReveal = useReveal();
   const educationReveal = useReveal();
   const contact = useReveal();
 
@@ -342,79 +430,21 @@ export default function App() {
           <h2 style={styles.sectionTitle}>{t.experienceTitle}</h2>
 
           {t.jobs.map((job) => (
-            <article
-              key={job.company + job.dates}
-              className="row-grid"
-              style={styles.rowGrid}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 2,
-                  paddingTop: 3,
-                }}
-              >
-                <span
-                  style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink)' }}
-                >
-                  {job.dates}
-                </span>
-                <span style={{ fontSize: 13, color: 'var(--faint)' }}>
-                  {job.location}
-                </span>
-              </div>
-              <div
-                style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
-              >
-                <div
-                  style={{ display: 'flex', flexDirection: 'column', gap: 2 }}
-                >
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "'Newsreader', serif",
-                      fontSize: 24,
-                      fontWeight: 500,
-                      lineHeight: 1.25,
-                    }}
-                  >
-                    {job.role}
-                  </h3>
-                  <span style={{ fontSize: 15, color: 'var(--muted)' }}>
-                    {job.company}
-                  </span>
-                </div>
-                <ul
-                  style={{
-                    margin: 0,
-                    padding: '0 0 0 18px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 7,
-                    fontSize: 15.5,
-                    color: 'var(--body)',
-                  }}
-                >
-                  {job.bullets.map((b) => (
-                    <li key={b} style={{ textWrap: 'pretty' }}>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <p
-                  style={{
-                    margin: '2px 0 0 0',
-                    fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
-                    fontSize: 12.5,
-                    lineHeight: 1.7,
-                    color: 'var(--faint)',
-                  }}
-                >
-                  {job.stack}
-                </p>
-              </div>
-            </article>
+            <JobArticle key={job.company + job.dates} job={job} />
+          ))}
+        </section>
+
+        {/* SYSTEMS & NETWORKING */}
+        <section
+          id="systems"
+          ref={systemsReveal.ref}
+          className={systemsReveal.className}
+          style={{ display: 'flex', flexDirection: 'column', gap: 40 }}
+        >
+          <h2 style={styles.sectionTitle}>{t.systemsTitle}</h2>
+
+          {t.systems.map((job) => (
+            <JobArticle key={job.company + job.dates} job={job} />
           ))}
         </section>
 

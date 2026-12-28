@@ -1,6 +1,6 @@
 import { content, type Lang } from './data';
 
-export type Section = 'experience' | 'education' | 'contact';
+export type Section = 'experience' | 'systems' | 'education' | 'contact';
 
 export interface Reply {
   text: string;
@@ -49,8 +49,8 @@ const chunks: Chunk[] = [
     id: 'about',
     keys: ['about', 'who', 'yourself', 'intro', 'profile', 'über', 'ueber', 'wer', 'profil', 'vorstellen', 'summary'],
     text: both(
-      "I'm Zillur, a full-stack software engineer in Dortmund, Germany. I build production web apps with PHP/Symfony, Node.js/NestJS, Vue.js and React, and I like turning legacy systems into modern platforms.",
-      'Ich bin Zillur, Full-Stack-Softwareentwickler in Dortmund. Ich baue produktive Webanwendungen mit PHP/Symfony, Node.js/NestJS, Vue.js und React und modernisiere gern Altsysteme.',
+      "I'm Zillur, an IT professional in Dortmund, Germany, with over three years in production environments. I resolve escalated incidents as 2nd-level support, build full-stack web apps with PHP/Symfony, Node.js/NestJS, Vue.js and React, and I'm moving towards system administration with a Windows Server homelab and the Cisco Networking Academy.",
+      'Ich bin Zillur, IT-Fachkraft in Dortmund mit über drei Jahren Erfahrung in Produktivumgebungen. Ich löse eskalierte Störungen im 2nd-Level-Support, baue Full-Stack-Webanwendungen mit PHP/Symfony, Node.js/NestJS, Vue.js und React und entwickle mich mit einem Windows-Server-Homelab und der Cisco Networking Academy in Richtung Systemadministration weiter.',
     ),
   },
   {
@@ -63,7 +63,7 @@ const chunks: Chunk[] = [
     id: 'lingoking',
     section: 'experience',
     w: 4,
-    keys: ['lingoking', 'legacy', 'symfony', 'platform', 'support', 'neos', 'redesign', 'neugestaltung', 'plattform'],
+    keys: ['lingoking', 'legacy', 'symfony', 'platform', 'support', 'neos', 'redesign', 'neugestaltung', 'plattform', 'incident', 'incidents', 'störung', 'störungen', 'stoerung', 'stoerungen', 'sentry'],
     text: both(jobText('en', 0), jobText('de', 0)),
   },
   {
@@ -91,8 +91,8 @@ const chunks: Chunk[] = [
     id: 'skills',
     keys: ['skills', 'skill', 'stack', 'tech', 'technologies', 'technology', 'tools', 'know', 'knows', 'frameworks', 'framework', 'programming', 'programmiersprachen', 'programmiersprache', 'kenntnisse', 'kompetenzen', 'fähigkeiten', 'faehigkeiten', 'kannst', 'können', 'koennen', 'technologien'],
     text: both(
-      'Skills\n• Backend: PHP, Symfony, API Platform, Laravel, Node.js, NestJS, Python, Django, Java, Spring Boot\n• Frontend: TypeScript, JavaScript, Vue.js, React, Next.js, HTML5, CSS3, Tailwind CSS\n• Data & Cloud: PostgreSQL, MySQL, MongoDB, AWS, Google Cloud\n• Tools & DevOps: Linux, Docker, Git, GitLab, Shell\n• AI-assisted dev: ChatGPT, Codex and Claude; LLM APIs, RAG, vector databases, LangChain',
-      'Kompetenzen\n• Backend: PHP, Symfony, API Platform, Laravel, Node.js, NestJS, Python, Django, Java, Spring Boot\n• Frontend: TypeScript, JavaScript, Vue.js, React, Next.js, HTML5, CSS3, Tailwind CSS\n• Daten & Cloud: PostgreSQL, MySQL, MongoDB, AWS, Google Cloud\n• Tools & DevOps: Linux, Docker, Git, GitLab, Shell\n• KI-gestützte Entwicklung: ChatGPT, Codex und Claude; LLM-APIs, RAG, Vektordatenbanken, LangChain',
+      'Skills\n• Backend: PHP, Symfony, API Platform, Laravel, Node.js, NestJS, Python, Django, Java, Spring Boot\n• Frontend: TypeScript, JavaScript, Vue.js, React, Next.js, HTML5, CSS3, Tailwind CSS\n• Data & Cloud: PostgreSQL, MySQL, MongoDB, Google Cloud\n• Tools & DevOps: Linux, Docker, Git, GitLab, Sentry, Shell\n• Systems & networking: Windows Server 2025 (homelab), VMware Fusion, TCP/IP, IPv4/IPv6, subnetting, DHCP\n• Support: 2nd-level support, incident analysis, log analysis, escalation to development\n• AI tools in daily work: ChatGPT, Codex and Claude',
+      'Kompetenzen\n• Backend: PHP, Symfony, API Platform, Laravel, Node.js, NestJS, Python, Django, Java, Spring Boot\n• Frontend: TypeScript, JavaScript, Vue.js, React, Next.js, HTML5, CSS3, Tailwind CSS\n• Daten & Cloud: PostgreSQL, MySQL, MongoDB, Google Cloud\n• Tools & DevOps: Linux, Docker, Git, GitLab, Sentry, Shell\n• Systeme & Netzwerk: Windows Server 2025 (Homelab), VMware Fusion, TCP/IP, IPv4/IPv6, Subnetting, DHCP\n• Support: 2nd-Level-Support, Störungsanalyse, Log-Auswertung, Eskalation an die Entwicklung\n• KI-Werkzeuge im Alltag: ChatGPT, Codex und Claude',
     ),
   },
   {
@@ -106,17 +106,27 @@ const chunks: Chunk[] = [
     w: 3,
     keys: ['ai', 'llm', 'rag', 'langchain', 'vector', 'embedding', 'claude', 'chatgpt', 'codex', 'ki', 'vektordatenbanken', 'künstliche', 'intelligenz'],
     text: both(
-      'AI-assisted development\nI work with ChatGPT, Codex and Claude, and I know LLM APIs, RAG, vector databases and LangChain.',
-      'KI-gestützte Entwicklung\nIch arbeite mit ChatGPT, Codex und Claude und kenne LLM-APIs, RAG, Vektordatenbanken und LangChain.',
+      'AI tools\nI use ChatGPT, Codex and Claude regularly in my day-to-day development work.',
+      'KI-Werkzeuge\nIch nutze ChatGPT, Codex und Claude regelmäßig in meiner täglichen Entwicklungsarbeit.',
     ),
   },
   {
-    id: 'aws',
-    w: 3,
-    keys: ['aws', 'amazon', 'cloud', 'certification', 'certified', 'certificate', 'zertifizierung', 'zertifikat', 'architect', 'solutions', 'exam', 'prüfung', 'pruefung'],
+    id: 'systems',
+    section: 'systems',
+    w: 4,
+    keys: ['homelab', 'lab', 'windows', 'server', 'sysadmin', 'systemadministration', 'administration', 'admin', 'administrator', 'systemadministrator', 'network', 'networking', 'netzwerk', 'netzwerke', 'cisco', 'dhcp', 'dns', 'active', 'directory', 'vmware', 'subnetting', 'tcp', 'ip', 'infrastructure', 'infrastruktur', 'systeme', 'weiterbildung', 'training', 'learning', 'lernen', 'technician'],
     text: both(
-      "Cloud & AWS\nI know AWS and Google Cloud, and I'm preparing for the AWS Certified Solutions Architect - Associate exam.",
-      'Cloud & AWS\nIch kenne AWS und Google Cloud und bereite mich auf die Prüfung AWS Certified Solutions Architect - Associate vor.',
+      'Systems & networking\n• Windows Server homelab (since Dec 2026): Windows Server 2025 in VMware Fusion, isolated lab network, static IP, DHCP role with a scope and DNS option. Next: DNS, Active Directory, Group Policy, PowerShell. Documented on github.com/zillur-rgb/homelab\n• Cisco Networking Academy, Network Technician: Networking Basics completed, Networking Devices and Initial Configuration in progress',
+      'Systeme & Netzwerk\n• Windows-Server-Homelab (seit Dez. 2026): Windows Server 2025 in VMware Fusion, isoliertes Labornetz, statische IP, DHCP-Rolle mit Bereich und DNS-Option. Als Nächstes: DNS, Active Directory, Gruppenrichtlinien, PowerShell. Dokumentiert auf github.com/zillur-rgb/homelab\n• Cisco Networking Academy, Network Technician: Networking Basics abgeschlossen, Networking Devices and Initial Configuration in Arbeit',
+    ),
+  },
+  {
+    id: 'cloud',
+    w: 3,
+    keys: ['aws', 'amazon', 'cloud', 'gcp', 'google', 'certification', 'certified', 'certificate', 'zertifizierung', 'zertifikat', 'exam', 'prüfung', 'pruefung'],
+    text: both(
+      'Cloud\nI have worked with Google Cloud (REST APIs on Google Cloud at Modoplus).',
+      'Cloud\nIch habe mit Google Cloud gearbeitet (REST-APIs auf Google Cloud bei Modoplus).',
     ),
   },
   {
@@ -155,8 +165,8 @@ const chunks: Chunk[] = [
     id: 'projects',
     keys: ['projects', 'project', 'built', 'build', 'portfolio', 'side', 'projekte', 'projekt', 'gebaut', 'bauen', 'github', 'demo', 'source', 'code'],
     text: both(
-      'Projects\n• This portfolio: built with Vite, React and TypeScript, bilingual (EN/DE), with light and dark mode. Source: github.com/zillur-rgb/portfolio-2',
-      'Projekte\n• Dieses Portfolio: gebaut mit Vite, React und TypeScript, zweisprachig (DE/EN), mit hellem und dunklem Modus. Quellcode: github.com/zillur-rgb/portfolio-2',
+      'Projects\n• Freelance work: see the Projects page on this site.\n• Windows Server homelab: github.com/zillur-rgb/homelab\n• This portfolio: built with Vite, React and TypeScript, bilingual (EN/DE), with light and dark mode. Source: github.com/zillur-rgb/portfolio-2',
+      'Projekte\n• Freelance-Arbeiten: siehe die Seite Projekte auf dieser Website.\n• Windows-Server-Homelab: github.com/zillur-rgb/homelab\n• Dieses Portfolio: gebaut mit Vite, React und TypeScript, zweisprachig (DE/EN), mit hellem und dunklem Modus. Quellcode: github.com/zillur-rgb/portfolio-2',
     ),
   },
   {
