@@ -17,7 +17,7 @@ Drop a square photo at `public/portrait.jpg` (it renders as an 84×84 circle in 
 
 All experience/education data lives in `src/data.ts` — edit there, no JSX changes needed. Copy/layout is in `src/App.tsx`.
 
-The CV download serves `public/Zillur_Rahman_CV.pdf` — replace that file to update it.
+The CV download serves `public/Zillur_Rahman_Lebenslauf_IT.pdf` (German) and `public/Zillur_Rahman_CV_IT_EN.pdf` (English) — replace those files to update it.
 
 ## Deploy to Vercel
 
